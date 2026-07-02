@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chunks de francés</title>
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Entrenador de chunks</p>
+          <h1>Francés cotidiano</h1>
+        </div>
+        <div class="top-actions" aria-label="Acciones de datos">
+          <button class="icon-button" id="exportProgress" title="Exportar progreso" aria-label="Exportar progreso">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"/></svg>
+          </button>
+          <label class="icon-button" title="Importar chunks" aria-label="Importar chunks">
+            <input id="importChunks" type="file" accept=".json,application/json" />
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9m0 0 4 4m-4-4-4 4M5 5h14"/></svg>
+          </label>
+        </div>
+      </header>
+
+      <section class="study-layout">
+        <aside class="panel controls-panel" aria-label="Configuración">
+          <div class="control-group">
+            <label for="sectionFilter">Colección</label>
+            <select id="sectionFilter"></select>
+          </div>
+
+          <div class="control-group">
+            <label for="categoryFilter">Tema</label>
+            <select id="categoryFilter"></select>
+          </div>
+
+          <div class="control-group">
+            <label>Dirección</label>
+            <div class="segmented" role="group" aria-label="Dirección de práctica">
+              <button class="segment active" data-direction="mixed">Mixto</button>
+              <button class="segment" data-direction="fr-es">FR → ES</button>
+              <button class="segment" data-direction="es-fr">ES → FR</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="sessionSize">Sesión</label>
+            <select id="sessionSize">
+              <option value="10">10 chunks</option>
+              <option value="20" selected>20 chunks</option>
+              <option value="40">40 chunks</option>
+              <option value="all">Todos</option>
+            </select>
+          </div>
+
+          <div class="toggle-row">
+            <label for="reviewOnly">Repasar errores</label>
+            <input id="reviewOnly" type="checkbox" />
+          </div>
+
+          <button class="primary-button" id="newSession">Nueva sesión</button>
+          <button class="ghost-button" id="resetProgress">Reiniciar progreso</button>
+        </aside>
+
+        <section class="workspace" aria-live="polite">
+          <div class="stats-row" aria-label="Progreso">
+            <div class="fraction-stat">
+              <span class="fraction"><span id="currentIndex">1</span>/<span id="sessionTotal">20</span></span>
+              <small>actual</small>
+            </div>
+            <div>
+              <span id="accuracy">0%</span>
+              <small>acierto</small>
+            </div>
+            <div>
+              <span id="masteredCount">0</span>
+              <small>dominados</small>
+            </div>
+            <div>
+              <span id="dueCount">0</span>
+              <small>por repasar</small>
+            </div>
+          </div>
+
+          <article class="flashcard" id="flashcard">
+            <div class="card-meta">
+              <span id="cardSection"></span>
+              <span id="cardUsage"></span>
+            </div>
+            <p class="language-label" id="frontLanguage">Francés</p>
+            <h2 id="frontText"></h2>
+            <p class="answer-label" id="answerLabel">Respuesta</p>
+            <p class="answer-text hidden" id="answerText"></p>
+          </article>
+
+          <div class="choice-grid hidden" id="choiceGrid"></div>
+
+          <div class="card-actions">
+            <button class="secondary-button" id="flipCard">Voltear</button>
+            <button class="primary-button hidden" id="nextCard">Siguiente</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <template id="choiceTemplate">
+      <button class="choice"></button>
+    </template>
+
+    <script src="data/chunks.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
